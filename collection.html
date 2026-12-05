@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>魔導書</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        #collection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        #collection>div {
+            width: 400px;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <h1 id="bookTitle">魔導書</h1>
+
+    <button onclick="location.href='index.html'">
+        召喚画面へ戻る
+    </button>
+
+    <h2>キャラクター図鑑</h2>
+<p id="totalSummons">累計召喚回数：0回</p>
+    <p id="collectionRate"></p>
+
+    <progress id="collectionProgress" value="0" max="100" style="width:400px; height:25px;">
+    </progress>
+    <div id="rarityStats" style="margin: 20px 0;"></div>
+    <div id="rarityFilter" style="margin: 20px 0;">
+        <button onclick="filterRarity(0)">すべて</button>
+        <button onclick="filterRarity(1)">★1</button>
+        <button onclick="filterRarity(2)">★2</button>
+        <button onclick="filterRarity(3)">★3</button>
+        <button onclick="filterRarity(4)">★4</button>
+        <button onclick="filterRarity(5)">★5</button>
+        <button onclick="filterRarity(6)">★6</button>
+            <button onclick="filterRarity(7)">SECRET</button>
+    </div>
+    <div style="margin: 20px 0;">
+        <label>並び替え：</label>
+        <select id="sortOrder" onchange="changeSort()">
+            <option value="default">登録順</option>
+            <option value="high">レアリティが高い順</option>
+            <option value="low">レアリティが低い順</option>
+            <option value="count">所持数が多い順</option>
+            <option value="owned">入手済み優先</option>
+        </select>
+    </div>
+    <div style="margin: 20px 0;">
+        <button onclick="exportSave()">セーブデータ書き出し</button>
+        <button onclick="document.getElementById('saveFile').click()">
+            セーブデータ読み込み
+        </button>
+        <input type="file" id="saveFile" accept=".json" onchange="importSave(event)" hidden>
+    </div>
+    <div id="collection"></div>
+
+    <script src="characters.js"></script>
+
+    <script>
+    const playerName = localStorage.getItem("playerName") || "";
+
+document.getElementById("bookTitle").textContent =
+    playerName ? playerName + "の魔導書" : "魔導書";
+    const collection = JSON.parse(
+            localStorage.getItem("collection") || "{}"
+        );
+const totalSummons = Object.values(collection).reduce((sum, count) => sum + count, 0);
+
+document.getElementById("totalSummons").textContent =
+    "累計召喚回数：" + totalSummons + "回";
+        const list = document.getElementById("collection");
+        const totalCount = characters.length;
+
+        const ownedCount = characters.filter(
+            character => collection[character.name] > 0
+        ).length;
+
+        const percent = totalCount > 0
+            ? (ownedCount / totalCount * 100).toFixed(1)
+            : "0.0";
+
+        document.getElementById("collectionRate").textContent =
+            "収集状況：" + ownedCount + " / " + totalCount +
+            "体（" + percent + "%）";
+
+        document.getElementById("collectionProgress").value = percent;
+        const rarityStats = document.getElementById("rarityStats");
+           const rarityColors = [
+        "#c0c0c0",
+        "#55dd77",
+        "#4488ff",
+        "#bb66ff",
+        "#ffcc33",
+        "#ff7799",
+        "#ffffff"
+    ];
+
+    for (let r = 1; r <= 7; r++) {
+            const group = characters.filter(c => c.rarity === r);
+            const owned = group.filter(c => collection[c.name] > 0).length;
+            const rate = group.length > 0
+                ? (owned / group.length * 100).toFixed(1)
+                : 0;
+
+            rarityStats.innerHTML += `
+        <div style="margin:8px 0; color:${rarityColors[r - 1]};">
+                   ${r === 7 ? "SECRET" : "★" + r}：${owned} / ${group.length}体
+            （${group.length > 0 ? rate + "%" : "未登録"}）
+            <br>
+            <progress value="${rate}" max="100"
+                style="width:300px; accent-color:${rarityColors[r - 1]};">
+            </progress>
+        </div>
+    `;
+        }
+        let currentRarity = 0;
+
+        function changeSort() {
+            filterRarity(currentRarity);
+        }
+
+        function filterRarity(rarity) {
+            currentRarity = rarity;
+            list.innerHTML = "";
+
+            const sortOrder = document.getElementById("sortOrder").value;
+            const sortedCharacters = [...characters];
+
+            if (sortOrder === "high") {
+                sortedCharacters.sort((a, b) => b.rarity - a.rarity);
+            }
+
+            if (sortOrder === "low") {
+                sortedCharacters.sort((a, b) => a.rarity - b.rarity);
+            }
+
+            if (sortOrder === "count") {
+                sortedCharacters.sort((a, b) =>
+                    (collection[b.name] || 0) - (collection[a.name] || 0)
+                );
+            }
+
+            if (sortOrder === "owned") {
+                sortedCharacters.sort((a, b) =>
+                    Number((collection[b.name] || 0) > 0) -
+                    Number((collection[a.name] || 0) > 0)
+                );
+            }
+
+            for (const character of sortedCharacters) {
+                if (rarity !== 0 && character.rarity !== rarity) {
+                    continue;
+                }
+
+                const count = collection[character.name] || 0;
+
+                if (count === 0) {
+                    const item = document.createElement("div");
+
+                    item.innerHTML = `
+        <p>？？？ / 未召喚</p>
+        <div style="
+            width:400px;
+            height:225px;
+            background:#222;
+            color:#aaa;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:48px;
+        ">？？？</div>
+    `;
+
+                    list.appendChild(item);
+                    continue;
+                }
+
+                const item = document.createElement("div");
+
+                const name = document.createElement("p");
+
+                       name.textContent =
+            (character.rarity === 7
+                ? "✦ SECRET ✦"
+                : "★".repeat(character.rarity)) + " " +
+            character.name + " / " +
+            character.job + " × " + count;
+
+        if (character.rarity === 7) {
+            name.style.color = "#ffffff";
+            name.style.textShadow =
+                "0 0 10px gold, 0 0 20px violet";
+        }
+
+                const image = document.createElement("img");
+
+                image.src = "images/" + character.image;
+                image.width = 400;
+                image.style.cursor = "pointer";
+                        if (character.rarity === 7) {
+            image.style.border = "3px solid white";
+            image.style.boxShadow =
+                "0 0 10px white, 0 0 20px gold, 0 0 30px cyan, 0 0 40px violet";
+        }
+
+                image.onclick = () => {
+                    const overlay = document.createElement("div");
+
+                    overlay.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.9);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:1000;
+        cursor:pointer;
+    `;
+
+                    const largeImage = document.createElement("img");
+
+                    largeImage.src = image.src;
+                    largeImage.style.maxWidth = "95vw";
+                    largeImage.style.maxHeight = "95vh";
+
+                    overlay.appendChild(largeImage);
+                    document.body.appendChild(overlay);
+
+                    overlay.onclick = () => overlay.remove();
+                };
+                item.appendChild(name);
+                item.appendChild(image);
+
+                list.appendChild(item);
+            }
+
+            if (list.children.length === 0) {
+                list.textContent = "召喚済みキャラクターなし";
+            }
+        }
+
+        filterRarity(0);
+        function exportSave() {
+           const data = JSON.stringify({
+    version: 2,
+    playerName: localStorage.getItem("playerName") || "",
+    collection: JSON.parse(
+        localStorage.getItem("collection") || "{}"
+    )
+});
+            const blob = new Blob([data], {
+                type: "application/json"
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "TarotGame_Save.json";
+            link.click();
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+  async function importSave(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+        const data = JSON.parse(await file.text());
+
+        const isNewSave = data && data.version === 2;
+        const savedCollection = isNewSave
+            ? data.collection
+            : data;
+
+        if (
+            !savedCollection ||
+            typeof savedCollection !== "object" ||
+            Array.isArray(savedCollection) ||
+            !Object.entries(savedCollection).every(([name, count]) =>
+                name.trim() !== "" &&
+                Number.isSafeInteger(count) &&
+                count >= 0
+            ) ||
+            (isNewSave && typeof data.playerName !== "string")
+        ) {
+            throw new Error("Invalid save data");
+        }
+
+        if (!confirm("現在のセーブデータを上書きしますか？")) {
+            return;
+        }
+
+        localStorage.setItem(
+            "collection",
+            JSON.stringify(savedCollection)
+        );
+
+        if (isNewSave) {
+            localStorage.setItem("playerName", data.playerName);
+        }
+
+        alert("セーブデータを読み込みました！");
+        location.reload();
+
+    } catch (error) {
+        alert("セーブデータの読み込みに失敗しました");
+    } finally {
+        event.target.value = "";
+    }
+}
+    </script>
+
+</body>
+
+</html>

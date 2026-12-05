@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>タロット召喚</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <div id="rotateNotice">
+        <div>
+            <p>スマートフォンを横にしてください</p>
+            <p>横画面で召喚をお楽しみください</p>
+        </div>
+    </div>
+
+    <h1>タロット召喚</h1>
+    <p>運命のカードを引こう</p>
+    <div style="margin: 15px 0;">
+        <p id="playerName">召喚士：未登録</p>
+        <button onclick="changePlayerName()">名前変更</button>
+    </div>
+    <button onclick="summon()">召喚する</button>
+    <button onclick="location.href='collection.html'">魔導書</button>
+    <div id="soundSettings">
+    <label>BGM</label>
+   <input type="range" id="bgmVolume" min="0" max="100" value="30" oninput="changeBgmVolume(this.value); document.getElementById('bgmValue').textContent = this.value + '%'">
+    <span id="bgmValue">30%</span>
+    <br>
+    <label>効果音</label>
+   <input type="range" id="seVolume" min="0" max="100" value="50" oninput="changeSeVolume(this.value); document.getElementById('seValue').textContent = this.value + '%'">
+    <span id="seValue">50%</span>
+</div>
+    <p id="result">召喚待機中</p>
+    <div id="cards">
+        <span
+            style="display:inline-block; width:100px; height:150px; background:url('images/タロット裏側.png') center/cover; color:transparent;"></span>
+        <span
+            style="display:inline-block; width:100px; height:150px; background:url('images/タロット裏側.png') center/cover; color:transparent;"></span>
+        <span
+            style="display:inline-block; width:100px; height:150px; background:url('images/タロット裏側.png') center/cover; color:transparent;"></span>
+    </div>
+    <div id="grimoire" hidden>
+        <img id="grimoireImage" src="images/魔導書.png">
+    </div>
+    <img id="characterImage" width="800" hidden>
+    <script src="characters.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
