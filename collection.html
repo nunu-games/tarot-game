@@ -55,13 +55,7 @@
             <option value="owned">入手済み優先</option>
         </select>
     </div>
-    <div style="margin: 20px 0;">
-        <button onclick="exportSave()">セーブデータ書き出し</button>
-        <button onclick="document.getElementById('saveFile').click()">
-            セーブデータ読み込み
-        </button>
-        <input type="file" id="saveFile" accept=".json" onchange="importSave(event)" hidden>
-    </div>
+    
     <div id="collection"></div>
 
     <script src="characters.js"></script>
@@ -249,78 +243,7 @@ document.getElementById("totalSummons").textContent =
             }
         }
 
-        filterRarity(0);
-        function exportSave() {
-           const data = JSON.stringify({
-    version: 2,
-    playerName: localStorage.getItem("playerName") || "",
-    collection: JSON.parse(
-        localStorage.getItem("collection") || "{}"
-    )
-});
-            const blob = new Blob([data], {
-                type: "application/json"
-            });
-
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.download = "TarotGame_Save.json";
-            link.click();
-
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-  async function importSave(event) {
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    try {
-        const data = JSON.parse(await file.text());
-
-        const isNewSave = data && data.version === 2;
-        const savedCollection = isNewSave
-            ? data.collection
-            : data;
-
-        if (
-            !savedCollection ||
-            typeof savedCollection !== "object" ||
-            Array.isArray(savedCollection) ||
-            !Object.entries(savedCollection).every(([name, count]) =>
-                name.trim() !== "" &&
-                Number.isSafeInteger(count) &&
-                count >= 0
-            ) ||
-            (isNewSave && typeof data.playerName !== "string")
-        ) {
-            throw new Error("Invalid save data");
-        }
-
-        if (!confirm("現在のセーブデータを上書きしますか？")) {
-            return;
-        }
-
-        localStorage.setItem(
-            "collection",
-            JSON.stringify(savedCollection)
-        );
-
-        if (isNewSave) {
-            localStorage.setItem("playerName", data.playerName);
-        }
-
-        alert("セーブデータを読み込みました！");
-        location.reload();
-
-    } catch (error) {
-        alert("セーブデータの読み込みに失敗しました");
-    } finally {
-        event.target.value = "";
-    }
-}
+  
     </script>
 
 </body>
