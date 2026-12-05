@@ -261,5 +261,184 @@
             { image: "18-TheMoon.webp", reversed: false },
             { image: "01-TheMagician.webp", reversed: false }
         ]
-    }
+    },
+{
+    name: "マルタ・グレン",
+    rarity: 2,
+    job: "熟成錬金師",
+    image: "マルタグレン.webp",
+    tarot: [
+        { image: "Cups04.webp", reversed: false },
+        { image: "Pentacles13.webp", reversed: false },
+        { image: "14-Temperance.webp", reversed: true },
+        { image: "Wands08.webp", reversed: false }
+    ]
+},
+{
+    name: "ヴァルディス・レガート",
+    rarity: 2,
+    job: "政略参謀",
+    image: "ヴァルゼス.webp",
+    tarot: [
+        { image: "Swords01.webp", reversed: true },
+        { image: "Swords07.webp", reversed: false },
+        { image: "13-Death.webp", reversed: false },
+        { image: "Swords14.webp", reversed: true }
+    ]
+},
+{
+    name: "パメラ・コルネット",
+    rarity: 2,
+    job: "旅芸人",
+    image: "パメラ.webp",
+    tarot: [
+        { image: "19-TheSun.webp", reversed: false },
+        { image: "Cups03.webp", reversed: false },
+        { image: "Swords11.webp", reversed: true },
+        { image: "Wands04.webp", reversed: true }
+    ]
+},
+{
+    name: "フィノ・ラッセル",
+    rarity: 1,
+    job: "魔導盗賊",
+    image: "フィノラッセル.webp",
+    tarot: [
+        { image: "Wands11.webp", reversed: false },
+        { image: "Cups09.webp", reversed: true },
+        { image: "Cups02.webp", reversed: true }
+    ]
+},
+{
+    name: "ミュゼ・ファルネ",
+    rarity: 1,
+    job: "幻術師",
+    image: "ミュゼファルネ.webp",
+    tarot: [
+        { image: "Cups13.webp", reversed: false },
+        { image: "Cups07.webp", reversed: false },
+        { image: "Cups02.webp", reversed: true }
+    ]
+},
+{
+    name: "ジル・パレット",
+    rarity: 1,
+    job: "戦場調停士",
+    image: "ジルパレット.webp",
+    tarot: [
+        { image: "Wands12.webp", reversed: true },
+        { image: "Wands05.webp", reversed: true },
+        { image: "Cups11.webp", reversed: false }
+    ]
+},
+{
+    name: "バルド・グランツ",
+    rarity: 1,
+    job: "財宝守護士",
+    image: "バルドグランツ.webp",
+    tarot: [
+        { image: "Cups05.webp", reversed: false },
+        { image: "Wands09.webp", reversed: false },
+        { image: "Pentacles14.webp", reversed: false }
+    ]
+},
+{
+    name: "ルルカ・メルゼ",
+    rarity: 3,
+    job: "魔獣育成師",
+    image: "ルルカメルゼ.webp",
+    tarot: [
+        { image: "Cups12.webp", reversed: true },
+        { image: "03-TheEmpress.webp", reversed: false },
+        { image: "08-Strength.webp", reversed: false },
+        { image: "Pentacles07.webp", reversed: false },
+        { image: "Wands02.webp", reversed: false }
+    ]
+},
+{
+    name: "レイガ・ヴァルツ",
+    rarity: 1,
+    job: "拘束槍士",
+    image: "レイガ.webp",
+    tarot: [
+        { image: "Cups03.webp", reversed: true },
+        { image: "Swords08.webp", reversed: false },
+        { image: "Wands07.webp", reversed: false }
+    ]
+},
+{
+    name: "バルド・クロイツ",
+    rarity: 3,
+    job: "司法執行官",
+    image: "バルドクロイツ.webp",
+    tarot: [
+        { image: "Wands03.webp", reversed: true },
+        { image: "18-TheMoon.webp", reversed: true },
+        { image: "11-Justice.webp", reversed: false },
+        { image: "Swords06.webp", reversed: true },
+        { image: "Cups10.webp", reversed: false }
+    ]
+},
+{
+    name: "グリム・ポルド",
+    rarity: 1,
+    job: "魔力貯蔵技師",
+    image: "グリムポルド.webp",
+    tarot: [
+        { image: "Cups08.webp", reversed: true },
+        { image: "Pentacles09.webp", reversed: true },
+        { image: "Cups01.webp", reversed: true }
+    ]
+},
+{
+    name: "ザフィラ・ヴォルク",
+    rarity: 3,
+    job: "魔導拳士",
+    image: "ザフィラボルグ.webp",
+    tarot: [
+        { image: "07-TheChariot.webp", reversed: false },
+        { image: "21-TheWorld.webp", reversed: false },
+        { image: "Cups01.webp", reversed: true },
+        { image: "Cups13.webp", reversed: false },
+        { image: "Cups10.webp", reversed: true }
+    ]
+},
+{
+    name: "セレスティア・レーヴェ",
+    rarity: 4,
+    job: "戦陣指揮官",
+    image: "セレスティア.webp",
+    tarot: [
+        { image: "02-TheHighPriestess.webp", reversed: false },
+        { image: "Wands05.webp", reversed: false },
+        { image: "06-TheLovers.webp", reversed: false },
+        { image: "05-TheHierophant.webp", reversed: false },
+        { image: "Wands06.webp", reversed: false }
+    ]
+},
+{
+    name: "オルフェ・リュミエール",
+    rarity: 2,
+    job: "蘇生術師",
+    image: "オルフェ.webp",
+    tarot: [
+        { image: "Wands03.webp", reversed: true },
+        { image: "Cups13.webp", reversed: false },
+        { image: "20-Judgement.webp", reversed: false },
+        { image: "Pentacles14.webp", reversed: true }
+    ]
+},
+{
+    name: "マルタ・グランベル",
+    rarity: 3,
+    job: "解放術師",
+    image: "マルタグランベル.webp",
+    tarot: [
+        { image: "19-TheSun.webp", reversed: true },
+        { image: "Wands03.webp", reversed: true },
+        { image: "Cups02.webp", reversed: true },
+        { image: "04-TheEmperor.webp", reversed: true },
+        { image: "Cups10.webp", reversed: false }
+    ]
+}
 ];
