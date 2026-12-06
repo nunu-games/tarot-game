@@ -101,14 +101,31 @@ function summon() {
 
     const tarot = character.tarot || [];
 
-    function addCard() {
-        const card = document.createElement("img");
-        card.src = "images/タロット裏側.png";
-        card.style.width = "100px";
-        card.style.height = "150px";
-        card.style.marginRight = "5px";
-        cards.appendChild(card);
-    }
+   function addCard() {
+    const wrapper = document.createElement("div");
+    wrapper.style.display = "inline-flex";
+    wrapper.style.flexDirection = "column";
+    wrapper.style.alignItems = "center";
+    wrapper.style.verticalAlign = "top";
+    wrapper.style.width = "100px";
+    wrapper.style.marginRight = "5px";
+
+    const card = document.createElement("img");
+    card.src = "images/タロット裏側.png";
+    card.style.width = "100%";
+    card.style.height = "150px";
+
+    const label = document.createElement("div");
+    label.className = "tarot-label";
+    label.style.fontSize = "12px";
+    label.style.color = "#e8ca83";
+    label.style.textAlign = "center";
+    label.style.marginTop = "8px";
+
+    wrapper.appendChild(card);
+    wrapper.appendChild(label);
+    cards.appendChild(wrapper);
+}
 
     for (let i = 0; i < 3; i++) {
         addCard();
@@ -116,12 +133,21 @@ function summon() {
 
     tarot.forEach((data, index) => {
         setTimeout(() => {
-            const card = cards.children[index];
+         const wrapper = cards.children[index];
+const card = wrapper.querySelector("img");
+const label = wrapper.querySelector(".tarot-label");
             card.style.transition = "transform 0.25s ease-in";
             card.style.transform = "rotateY(90deg)";
 
             setTimeout(() => {
                 card.src = "tarot/" + data.image;
+            const info = getTarotInfo(data);
+
+label.style.whiteSpace = "pre-line";
+label.textContent =
+    info.name + "\n" +
+    info.position + "\n" +
+    info.meaning;
                 const cardSound = new Audio("sounds/card.mp3");
 cardSound.volume = seVolume / 100;
 cardSound.play().catch(console.warn);
@@ -177,15 +203,15 @@ extraSound.play().catch(console.warn);
 
     setTimeout(async () => {
         await playGrimoire(character.rarity);
-             result.textContent =
-            (character.rarity === 7
-                ? "✦ SECRET ✦"
-                : "★".repeat(character.rarity)) + " " +
-            character.name + " / " + character.job;
+ result.textContent = "";
 
         image.src = "images/" + character.image;
         image.hidden = false;
-
+if (character.rarity === 7) {
+    const nunuVoice = new Audio("sounds/nunu_summon.mp3");
+    nunuVoice.volume = seVolume / 100;
+    nunuVoice.play().catch(console.warn);
+}
         const rarityColors = {
             1: "#c0c0c0",
             2: "#55dd77",

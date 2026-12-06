@@ -230,7 +230,21 @@ document.getElementById("totalSummons").textContent =
                     overlay.appendChild(largeImage);
                     document.body.appendChild(overlay);
 
-                    overlay.onclick = () => overlay.remove();
+                  let bookVoice = null;
+
+if (character.rarity === 7) {
+    bookVoice = new Audio("sounds/nunu_book.mp3");
+    bookVoice.volume = Number(localStorage.getItem("seVolume") ?? 50) / 100;
+    bookVoice.play().catch(console.warn);
+}
+
+overlay.onclick = () => {
+    if (bookVoice) {
+        bookVoice.pause();
+        bookVoice.currentTime = 0;
+    }
+    overlay.remove();
+};
                 };
                 item.appendChild(name);
                 item.appendChild(image);
