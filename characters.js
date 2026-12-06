@@ -441,4 +441,244 @@
         { image: "Cups10.webp", reversed: false }
     ]
 }
+,
+{
+    name: "ブルノ・ハーヴェル",
+    rarity: 2,
+    job: "負荷代行士",
+    image: "ブルノ.webp",
+    tarot: [
+        { image: "Cups10.webp", reversed: false },
+        { image: "01-TheMagician.webp", reversed: true },
+        { image: "Pentacles09.webp", reversed: true },
+        { image: "Wands10.webp", reversed: false }
+    ]
+},
+{
+    name: "バスティアン・モロー",
+    rarity: 2,
+    job: "葬送術師",
+    image: "バスティアン.webp",
+    tarot: [
+        { image: "05-TheHierophant.webp", reversed: false },
+        { image: "Swords10.webp", reversed: false },
+        { image: "Swords02.webp", reversed: true },
+        { image: "Pentacles01.webp", reversed: true }
+    ]
+},
+{
+    name: "イザドラ・ベル",
+    rarity: 2,
+    job: "契約審問官",
+    image: "イザドラ.webp",
+    tarot: [
+        { image: "Pentacles11.webp", reversed: false },
+        { image: "11-Justice.webp", reversed: false },
+        { image: "Wands04.webp", reversed: true },
+        { image: "Swords08.webp", reversed: true }
+    ]
+},
+{
+    name: "ハクレン",
+    rarity: 2,
+    job: "遺品保管師",
+    image: "ハクレン.webp",
+    tarot: [
+        { image: "Pentacles06.webp", reversed: false },
+        { image: "Cups05.webp", reversed: false },
+        { image: "02-TheHighPriestess.webp", reversed: true },
+        { image: "Pentacles04.webp", reversed: false }
+    ]
+},
+{
+    name: "ジャハーン・バスラ",
+    rarity: 3,
+    job: "魔導建築監督",
+    image: "ジャハーン.webp",
+    tarot: [
+        { image: "21-TheWorld.webp", reversed: false },
+        { image: "Wands01.webp", reversed: true },
+        { image: "18-TheMoon.webp", reversed: true },
+        { image: "Pentacles07.webp", reversed: true },
+        { image: "Wands14.webp", reversed: false }
+    ]
+},
+{
+    name: "フェリクス・ロアン",
+    rarity: 2,
+    job: "救難案内人",
+    image: "フェリクス.webp",
+    tarot: [
+        { image: "10-WheelOfFortune.webp", reversed: true },
+        { image: "Wands10.webp", reversed: true },
+        { image: "Swords02.webp", reversed: true },
+        { image: "Cups12.webp", reversed: false }
+    ]
+},
+{
+    name: "パメラ・シュガー",
+    rarity: 3,
+    job: "娯楽興行師",
+    image: "パメラシュガー.webp",
+    tarot: [
+        { image: "00-TheFool.webp", reversed: false },
+        { image: "Wands13.webp", reversed: false },
+        { image: "Cups09.webp", reversed: false },
+        { image: "15-TheDevil.webp", reversed: false },
+        { image: "Cups01.webp", reversed: false }
+    ]
+},
+{
+    name: "グリゼルダ・モーン",
+    rarity: 3,
+    job: "領域魔術師",
+    image: "グリゼルダ.webp",
+    tarot: [
+        { image: "Wands08.webp", reversed: true },
+        { image: "Pentacles13.webp", reversed: true },
+        { image: "07-TheChariot.webp", reversed: true },
+        { image: "09-TheHermit.webp", reversed: true },
+        { image: "Wands03.webp", reversed: true }
+    ]
+},
+{
+    name: "ブリジット・ベル",
+    rarity: 1,
+    job: "護衛騎士",
+    image: "ブリジット.webp",
+    tarot: [
+        { image: "Cups02.webp", reversed: false },
+        { image: "Pentacles12.webp", reversed: false },
+        { image: "Swords12.webp", reversed: false }
+    ]
+},
+{
+    name: "ヨミ",
+    rarity: 5,
+    job: "死霊術師",
+    image: "ヨミ.webp",
+    tarot: [
+        { image: "19-TheSun.webp", reversed: true },
+        { image: "13-Death.webp", reversed: false },
+        { image: "20-Judgement.webp", reversed: false },
+        { image: "12-TheHangedMan.webp", reversed: false },
+        { image: "Swords01.webp", reversed: true }
+    ]
+},
+{
+    name: "バルナバ・ロッシ",
+    rarity: 1,
+    job: "夢療術師",
+    image: "バルナバ.webp",
+    tarot: [
+        { image: "Wands06.webp", reversed: false },
+        { image: "Swords09.webp", reversed: true },
+        { image: "Swords04.webp", reversed: false }
+    ]
+},
+{
+    name: "朔（さく）",
+    rarity: 1,
+    job: "遺跡踏破士",
+    image: "サク.webp",
+    tarot: [
+        { image: "Cups08.webp", reversed: false },
+        { image: "Wands12.webp", reversed: false },
+        { image: "Cups06.webp", reversed: true }
+    ]
+},
+{
+    name: "ニム・ポポ",
+    rarity: 1,
+    job: "鎮痛術師",
+    image: "ニム.webp",
+    tarot: [
+        { image: "Pentacles05.webp", reversed: false },
+        { image: "Cups11.webp", reversed: false },
+        { image: "Swords03.webp", reversed: false }
+    ]
+},
+{
+    name: "ドッカ",
+    rarity: 3,
+    job: "豪拳闘士",
+    image: "ドッカ.webp",
+    tarot: [
+        { image: "Pentacles03.webp", reversed: true },
+        { image: "08-Strength.webp", reversed: false },
+        { image: "Cups03.webp", reversed: false },
+        { image: "16-TheTower.webp", reversed: false },
+        { image: "Wands11.webp", reversed: true }
+    ]
+},
+{
+    name: "アシャ・イルミナ",
+    rarity: 4,
+    job: "解放導師",
+    image: "アシャ.webp",
+    tarot: [
+        { image: "Swords06.webp", reversed: false },
+        { image: "17-TheStar.webp", reversed: false },
+        { image: "04-TheEmperor.webp", reversed: true },
+        { image: "Wands05.webp", reversed: true },
+        { image: "06-TheLovers.webp", reversed: true }
+    ]
+},
+{
+    name: "ミゼリカ",
+    rarity: 1,
+    job: "精神呪術師",
+    image: "ミゼリカ.webp",
+    tarot: [
+        { image: "Cups07.webp", reversed: true },
+        { image: "Cups14.webp", reversed: true },
+        { image: "Cups13.webp", reversed: true }
+    ]
+},
+{
+    name: "ジャバル・ハキム",
+    rarity: 1,
+    job: "決闘士",
+    image: "ジャバル.webp",
+    tarot: [
+        { image: "Cups04.webp", reversed: false },
+        { image: "Swords05.webp", reversed: false },
+        { image: "Swords14.webp", reversed: true }
+    ]
+},
+{
+    name: "繭葉（まゆは）",
+    rarity: 2,
+    job: "魔織人形師",
+    image: "マユハ.webp",
+    tarot: [
+        { image: "Pentacles08.webp", reversed: false },
+        { image: "03-TheEmpress.webp", reversed: false },
+        { image: "Wands02.webp", reversed: true },
+        { image: "Wands09.webp", reversed: true }
+    ]
+},
+{
+    name: "シュラ・ナーヴィ",
+    rarity: 2,
+    job: "契約解除師",
+    image: "シュラナーヴィ.webp",
+    tarot: [
+        { image: "05-TheHierophant.webp", reversed: false },
+        { image: "Swords07.webp", reversed: true },
+        { image: "Cups02.webp", reversed: true },
+        { image: "Cups01.webp", reversed: true }
+    ]
+},
+{
+    name: "オルソ",
+    rarity: 1,
+    job: "財産管理人",
+    image: "オルソ.webp",
+    tarot: [
+        { image: "Wands07.webp", reversed: true },
+        { image: "Pentacles14.webp", reversed: false },
+        { image: "Pentacles10.webp", reversed: false }
+    ]
+}
 ];
