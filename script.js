@@ -27,20 +27,99 @@ if (!playerName) {
 updatePlayerName();
 
 
-const bgm = new Audio("sounds/bgm.mp3");
-bgm.loop = true;
 let bgmVolume = Number(localStorage.getItem("bgmVolume") ?? 30);
 let seVolume = Number(localStorage.getItem("seVolume") ?? 50);
+let audioContext, bgmGain, seGain, bgmSource;
+let audioStarted = false;
+const audioBuffers = new Map();
+const soundFiles = ["bgm", "card", "extra", "page", "summon", "nunu_summon"];
 
-bgm.volume = bgmVolume / 100;
-function changeBgmVolume(value) {
-    bgmVolume = Number(value);
-    bgm.volume = bgmVolume / 100;
-    localStorage.setItem("bgmVolume", bgmVolume);
+function loadSound(name) {
+    if (!audioBuffers.has(name)) {
+        const promise = new Promise((resolve, reject) => {
+            // XHR also supports local files in browsers that permit local access.
+            const request = new XMLHttpRequest();
+            request.open("GET", "sounds/" + name + ".mp3");
+            request.responseType = "arraybuffer";
+            request.onload = () => {
+                if ((request.status >= 200 && request.status < 300) || request.status === 0) {
+                    audioContext.decodeAudioData(request.response, resolve, reject);
+                } else reject(new Error("Audio HTTP " + request.status));
+            };
+            request.onerror = () => reject(new Error("Audio load failed: " + name));
+            request.send();
+        }).catch(error => { audioBuffers.delete(name); console.warn(error); return null; });
+        audioBuffers.set(name, promise);
+    }
+    return audioBuffers.get(name);
 }
 
+function startAudio() {
+    try {
+        if (!audioContext) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioContext = new AudioContextClass();
+            bgmGain = audioContext.createGain();
+            seGain = audioContext.createGain();
+            bgmGain.gain.value = bgmVolume / 100;
+            seGain.gain.value = seVolume / 100;
+            bgmGain.connect(audioContext.destination);
+            seGain.connect(audioContext.destination);
+        }
+        audioStarted = true;
+        audioContext.resume().catch(console.warn);
+        soundFiles.forEach(loadSound);
+        if (!bgmSource) {
+            loadSound("bgm").then(buffer => {
+                if (!buffer || bgmSource) return;
+                bgmSource = audioContext.createBufferSource();
+                bgmSource.buffer = buffer;
+                bgmSource.loop = true;
+                bgmSource.connect(bgmGain);
+                bgmSource.start();
+            }).catch(console.warn);
+        }
+    } catch (error) { console.warn(error); }
+}
+
+function playSound(name, loop = false) {
+    let source, stopped = false;
+    if (audioContext && !document.hidden) {
+        loadSound(name).then(buffer => {
+            if (!buffer || stopped || document.hidden) return;
+            source = audioContext.createBufferSource();
+            source.buffer = buffer;
+            source.loop = loop;
+            source.connect(seGain);
+            source.onended = () => source.disconnect();
+            source.start();
+        }).catch(console.warn);
+    }
+    return { stop() { stopped = true; if (source) { try { source.stop(); } catch {} } } };
+}
+
+function pauseGameAudio() {
+    if (audioContext) audioContext.suspend().catch(console.warn);
+}
+function resumeGameAudio() {
+    if (audioStarted && audioContext && !document.hidden) audioContext.resume().catch(console.warn);
+}
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseGameAudio();
+    else resumeGameAudio();
+});
+window.addEventListener("pagehide", pauseGameAudio);
+window.addEventListener("pageshow", resumeGameAudio);
+document.addEventListener("pointerdown", resumeGameAudio);
+
+function changeBgmVolume(value) {
+    bgmVolume = Number(value);
+    if (bgmGain) bgmGain.gain.value = bgmVolume / 100;
+    localStorage.setItem("bgmVolume", bgmVolume);
+}
 function changeSeVolume(value) {
     seVolume = Number(value);
+    if (seGain) seGain.gain.value = seVolume / 100;
     localStorage.setItem("seVolume", seVolume);
 }
 
@@ -49,9 +128,7 @@ document.getElementById("seVolume").value = seVolume;
 document.getElementById("bgmValue").textContent = bgmVolume + "%";
 document.getElementById("seValue").textContent = seVolume + "%";
 function summon() {
-    if (bgm.paused) {
-        bgm.play().catch(console.warn);
-    }
+    startAudio();
 
          const rates = [
         { rarity: 1, rate: 39.9 },
@@ -148,9 +225,7 @@ label.textContent =
     info.name + "\n" +
     info.position + "\n" +
     info.meaning;
-                const cardSound = new Audio("sounds/card.mp3");
-cardSound.volume = seVolume / 100;
-cardSound.play().catch(console.warn);
+                playSound("card");
                 card.style.border = "2px solid #c9a45c";
                 card.style.borderRadius = "5px";
                 card.style.boxSizing = "border-box";
@@ -169,9 +244,7 @@ cardSound.play().catch(console.warn);
                 cards.children.length < tarot.length &&
                 cards.children.length < 5) {
                 addCard();
-                const extraSound = new Audio("sounds/extra.mp3");
-extraSound.volume = seVolume / 100;
-extraSound.play().catch(console.warn);
+                playSound("extra");
 
                 result.textContent = "✦ 追加召喚！ ✦";
                 result.style.color = "gold";
@@ -210,9 +283,7 @@ extraSound.play().catch(console.warn);
         image.src = "images/" + character.image;
         image.hidden = false;
 if (character.rarity === 7) {
-    const nunuVoice = new Audio("sounds/nunu_summon.mp3");
-    nunuVoice.volume = seVolume / 100;
-    nunuVoice.play().catch(console.warn);
+    playSound("nunu_summon");
 }
         const rarityColors = {
             1: "#c0c0c0",
@@ -443,6 +514,7 @@ async function playGrimoire(rarity) {
         "images/魔導書発光.png"
     ];
 
+    let pageSound;
     try {
         await Promise.all(frames.map(src => {
             const img = new Image();
@@ -485,10 +557,7 @@ book.src = frames[1];
         result.textContent = "運命のページを探索中...";
 
         book.src = frames[3];
-        const pageSound = new Audio("sounds/page.mp3");
-pageSound.volume = seVolume / 100;
-pageSound.loop = true;
-pageSound.play().catch(console.warn);
+        pageSound = playSound("page", true);
 
         await book.animate(
             [
@@ -498,8 +567,7 @@ pageSound.play().catch(console.warn);
             ],
             { duration: 250, iterations: 6 }
         ).finished;
-pageSound.pause();
-pageSound.currentTime = 0;
+pageSound.stop();
         book.src = frames[2];
         await wait(300);
 
@@ -508,9 +576,7 @@ pageSound.currentTime = 0;
         result.style.textShadow = "0 0 20px " + color;
 
         book.src = frames[4];
-        const summonSound = new Audio("sounds/summon.mp3");
-summonSound.volume = seVolume / 100;
-summonSound.play().catch(console.warn);
+        playSound("summon");
 
                const glow = rarity === 7
             ? "0 0 40px white, 0 0 70px gold, 0 0 100px cyan, 0 0 130px violet, 0 0 160px magenta"
@@ -561,6 +627,7 @@ summonSound.play().catch(console.warn);
     } catch (error) {
         console.error("魔導書演出エラー", error);
     } finally {
+        if (pageSound) pageSound.stop();
         grimoire.hidden = true;
     }
 }
