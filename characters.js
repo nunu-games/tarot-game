@@ -680,5 +680,285 @@
         { image: "Pentacles14.webp", reversed: false },
         { image: "Pentacles10.webp", reversed: false }
     ]
+},
+{
+    name: "イリス・ヴェルナー",
+    rarity: 1,
+    job: "魔導鑑定師",
+    image: "イリスヴェルナー.webp",
+    tarot: [
+        { image: "Swords13.webp", reversed: true },
+        { image: "Pentacles11.webp", reversed: false },
+        { image: "Wands01.webp", reversed: true }
+    ]
+},
+{
+    name: "ガーネット・ロウ",
+    rarity: 1,
+    job: "魔導砲士",
+    image: "ガーネットロウ.webp",
+    tarot: [
+        { image: "Wands08.webp", reversed: true },
+        { image: "Wands13.webp", reversed: false },
+        { image: "Cups06.webp", reversed: false }
+    ]
+},
+{
+    name: "オルディス・グランツ",
+    rarity: 3,
+    job: "魔導資産管理官",
+    image: "オルディスグランツ.webp",
+    tarot: [
+        { image: "05-TheHierophant.webp", reversed: false },
+        { image: "18-TheMoon.webp", reversed: false },
+        { image: "Pentacles14.webp", reversed: false },
+        { image: "Cups02.webp", reversed: true },
+        { image: "Pentacles10.webp", reversed: false }
+    ]
+},
+{
+    name: "ボルド・ハーヴェン",
+    rarity: 1,
+    job: "宿屋主人",
+    image: "ボルドハーヴェン.webp",
+    tarot: [
+        { image: "Pentacles06.webp", reversed: true },
+        { image: "Swords04.webp", reversed: true },
+        { image: "Wands04.webp", reversed: false }
+    ]
+},
+{
+    name: "アルシェ・セレスティア",
+    rarity: 5,
+    job: "禁術執行師",
+    image: "アルシェセレスティア.webp",
+    tarot: [
+        { image: "17-TheStar.webp", reversed: false },
+        { image: "02-TheHighPriestess.webp", reversed: false },
+        { image: "12-TheHangedMan.webp", reversed: true },
+        { image: "06-TheLovers.webp", reversed: true },
+        { image: "Swords07.webp", reversed: false }
+    ]
+},
+{
+    name: "セルカ・ミラージュ",
+    rarity: 2,
+    job: "幻影斥候",
+    image: "セルカミラージュ.webp",
+    tarot: [
+        { image: "16-TheTower.webp", reversed: true },
+        { image: "Pentacles02.webp", reversed: false },
+        { image: "Cups07.webp", reversed: false },
+        { image: "Wands02.webp", reversed: true }
+    ]
+},
+{
+    name: "ジル・ヴァレット",
+    rarity: 2,
+    job: "魔導窃盗師",
+    image: "ジルヴァレット.webp",
+    tarot: [
+        { image: "Pentacles07.webp", reversed: true },
+        { image: "Swords11.webp", reversed: true },
+        { image: "15-TheDevil.webp", reversed: true },
+        { image: "Pentacles09.webp", reversed: true }
+    ]
+},
+{
+    name: "メイラ・シルケット",
+    rarity: 1,
+    job: "紛争調停師",
+    image: "メイラシルケット.webp",
+    tarot: [
+        { image: "Wands07.webp", reversed: true },
+        { image: "Swords05.webp", reversed: true },
+        { image: "Cups01.webp", reversed: true }
+    ]
+},
+{
+    name: "グレン・バルフォード",
+    rarity: 1,
+    job: "建築施工師",
+    image: "グレンバルフォード.webp",
+    tarot: [
+        { image: "Wands09.webp", reversed: false },
+        { image: "Wands10.webp", reversed: true },
+        { image: "Pentacles03.webp", reversed: false }
+    ]
+},
+{
+    name: "ルーク・フェルディ",
+    rarity: 1,
+    job: "救出専門冒険者",
+    image: "ルークフェルディ.webp",
+    tarot: [
+        { image: "Wands12.webp", reversed: false },
+        { image: "Cups12.webp", reversed: true },
+        { image: "Pentacles05.webp", reversed: true }
+    ]
+},
+{
+    name: "ラグナ・ヴェスト",
+    rarity: 2,
+    job: "決闘士",
+    image: "ラグナヴェスト.webp",
+    tarot: [
+        { image: "Wands05.webp", reversed: false },
+        { image: "20-Judgement.webp", reversed: true },
+        { image: "Swords10.webp", reversed: false },
+        { image: "Swords01.webp", reversed: false }
+    ]
+},
+{
+    name: "ルシエル・ノクス",
+    rarity: 4,
+    job: "魔導実験士",
+    image: "ルシエルノクス.webp",
+    tarot: [
+        { image: "Cups11.webp", reversed: false },
+        { image: "21-TheWorld.webp", reversed: true },
+        { image: "14-Temperance.webp", reversed: true },
+        { image: "Swords03.webp", reversed: false },
+        { image: "08-Strength.webp", reversed: true }
+    ]
+},
+{
+    name: "バルゼン・グロウ",
+    rarity: 2,
+    job: "重装制圧兵",
+    image: "バルゼングロウ.webp",
+    tarot: [
+        { image: "Pentacles12.webp", reversed: true },
+        { image: "Swords12.webp", reversed: true },
+        { image: "04-TheEmperor.webp", reversed: false },
+        { image: "Cups10.webp", reversed: true }
+    ]
+},
+{
+    name: "ザフィラ・メルディア",
+    rarity: 4,
+    job: "魔導育成師",
+    image: "ザフィラメルディア.webp",
+    tarot: [
+        { image: "Cups04.webp", reversed: true },
+        { image: "10-WheelOfFortune.webp", reversed: false },
+        { image: "Pentacles13.webp", reversed: false },
+        { image: "11-Justice.webp", reversed: false },
+        { image: "00-TheFool.webp", reversed: true }
+    ]
+},
+{
+    name: "ガレス・ドラン",
+    rarity: 1,
+    job: "魔導牢獄師",
+    image: "ガレスドラン.webp",
+    tarot: [
+        { image: "Wands14.webp", reversed: true },
+        { image: "Swords08.webp", reversed: false },
+        { image: "Pentacles08.webp", reversed: false }
+    ]
+},
+{
+    name: "ゼルヴィア・ノクス",
+    rarity: 6,
+    job: "魔剣闘士",
+    image: "ゼルヴィアノクス.webp",
+    tarot: [
+        { image: "09-TheHermit.webp", reversed: true },
+        { image: "03-TheEmpress.webp", reversed: true },
+        { image: "07-TheChariot.webp", reversed: true },
+        { image: "19-TheSun.webp", reversed: true },
+        { image: "01-TheMagician.webp", reversed: true }
+    ]
+},
+{
+    name: "ドロテア・ブラム",
+    rarity: 2,
+    job: "魔導修復師",
+    image: "ドロテアブラム.webp",
+    tarot: [
+        { image: "01-TheMagician.webp", reversed: false },
+        { image: "Pentacles03.webp", reversed: false },
+        { image: "Swords10.webp", reversed: true },
+        { image: "Pentacles13.webp", reversed: true }
+    ]
+},
+{
+    name: "ニーナ・フェルド",
+    rarity: 1,
+    job: "魔導妨害士",
+    image: "ニーナフェルド.webp",
+    tarot: [
+        { image: "Pentacles01.webp", reversed: true },
+        { image: "Cups03.webp", reversed: true },
+        { image: "Wands11.webp", reversed: true }
+    ]
+},
+{
+    name: "バルク・グラント",
+    rarity: 1,
+    job: "脱獄請負人",
+    image: "バルクグラント.webp",
+    tarot: [
+        { image: "Pentacles09.webp", reversed: true },
+        { image: "Swords08.webp", reversed: false },
+        { image: "Swords10.webp", reversed: true }
+    ]
+},
+{
+    name: "フィン・ラドウェル",
+    rarity: 1,
+    job: "戦場旗手",
+    image: "フィンラドウェル.webp",
+    tarot: [
+        { image: "Swords09.webp", reversed: false },
+        { image: "Pentacles04.webp", reversed: true },
+        { image: "Wands06.webp", reversed: false }
+    ]
+},
+{
+    name: "ガイアス・ドレイク",
+    rarity: 1,
+    job: "戦場の策士",
+    image: "ガイアスドレイク.webp",
+    tarot: [
+        { image: "Swords06.webp", reversed: true },
+        { image: "Cups14.webp", reversed: true },
+        { image: "Cups05.webp", reversed: true }
+    ]
+},
+{
+    name: "エドガー・リント",
+    rarity: 1,
+    job: "契約解除師",
+    image: "エドガーリント.webp",
+    tarot: [
+        { image: "Swords01.webp", reversed: false },
+        { image: "Cups10.webp", reversed: true },
+        { image: "Cups02.webp", reversed: true }
+    ]
+},
+{
+    name: "メルザ・クレイ",
+    rarity: 2,
+    job: "遺物回収屋",
+    image: "メルザクレイ.webp",
+    tarot: [
+        { image: "13-Death.webp", reversed: true },
+        { image: "Cups09.webp", reversed: true },
+        { image: "Cups08.webp", reversed: true },
+        { image: "Swords02.webp", reversed: true }
+    ]
+},
+{
+    name: "ザハル・ヴェスト",
+    rarity: 1,
+    job: "尋問官",
+    image: "ザハルヴェスト.webp",
+    tarot: [
+        { image: "Wands03.webp", reversed: true },
+        { image: "Swords14.webp", reversed: true },
+        { image: "Cups13.webp", reversed: true }
+    ]
 }
 ];
