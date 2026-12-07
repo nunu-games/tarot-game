@@ -336,7 +336,9 @@ if (!collection[character.name]) {
 }
         collection[character.name] = (collection[character.name] || 0) + 1;
 
-        localStorage.setItem("collection", JSON.stringify(collection)); button.disabled = false;
+  localStorage.setItem("collection", JSON.stringify(collection));
+updateSummonProgress();
+button.disabled = false;
     }, (Math.max(3, tarot.length) + 1) * 1000);
 }
 function openBook() {
@@ -667,3 +669,18 @@ largeImage.classList.add("fullscreen-character");
 
     overlay.onclick = () => overlay.remove();
 });
+
+function updateSummonProgress() {
+    const saved = JSON.parse(localStorage.getItem("collection") || "{}");
+
+    const total = characters.length;
+    const owned = characters.filter(c => saved[c.name] > 0).length;
+    const rate = total ? (owned / total * 100).toFixed(1) : "0.0";
+
+    document.getElementById("summonCollectionRate").textContent =
+        `収集数：${owned} / ${total}体　収集率：${rate}%`;
+
+    document.getElementById("summonProgressBar").value = Number(rate);
+}
+
+updateSummonProgress();

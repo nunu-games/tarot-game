@@ -27,7 +27,8 @@ if (isMobile && !isStandalone && !playDirect) {
 }
 </script>
 </head>
-<body class="summon-page"></body>
+
+<body class="summon-page">
     <div id="rotateNotice">
         <div>
             <p>スマートフォンを横にしてください</p>
@@ -36,14 +37,21 @@ if (isMobile && !isStandalone && !playDirect) {
     </div>
 
   <h1>タロット召喚 <span style="font-size:0.5em;">β版</span></h1>
-    <p>運命のカードを引こう</p>
+<p id="gameDescription">
+    タロットから生まれた個性豊かな仲間を集めよう！<br>
+    召喚を繰り返して魔導書図鑑を完成させよう！
+</p>
+<div id="summonProgress">
+    <div id="summonCollectionRate"></div>
+    <progress id="summonProgressBar" value="0" max="100"></progress>
+</div>
 <div id="playerArea" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 5px 0;">
     <p id="playerName" style="margin: 0;">召喚士：未登録</p>
     <button onclick="changePlayerName()">名前変更</button>
 </div>
     <button id="summonButton" onclick="summon()">召喚する</button>
- <button id="collectionButton" onclick="location.href='collection.html'">魔導書</button>
-<button id="guideButton" onclick="location.href='guide.html'">召喚について</button>
+<button id="collectionButton" onclick="location.href='collection.html'">魔導書図鑑</button>
+<button id="guideButton" onclick="location.href='guide.html'">遊び方</button>
 <button id="settingsButton" aria-label="音量設定" onclick="const s = document.getElementById('soundSettings'); s.style.display = s.style.display === 'none' ? 'block' : 'none';">⚙</button>
 
 <div id="soundSettings" style="display: none;">
