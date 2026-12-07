@@ -1,6 +1,6 @@
 {
-  "name": "タロット召喚",
-  "short_name": "タロット召喚",
+"name": "タロット召喚 β版",
+"short_name": "タロット召喚",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

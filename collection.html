@@ -164,8 +164,8 @@ document.getElementById("totalSummons").textContent =
                     item.innerHTML = `
         <p>？？？ / 未召喚</p>
         <div style="
-            width:400px;
-            height:225px;
+width:100%;
+aspect-ratio:16 / 9;
             background:#222;
             color:#aaa;
             display:flex;
@@ -198,8 +198,12 @@ document.getElementById("totalSummons").textContent =
 
                 const image = document.createElement("img");
 
-                image.src = "images/" + character.image;
-                image.width = 400;
+image.loading = "lazy";
+image.decoding = "async";
+image.src = "images/" + character.image;
+image.width = 400;
+image.height = 225;
+image.style.aspectRatio = "16 / 9";
                 image.style.cursor = "pointer";
                         if (character.rarity === 7) {
             image.style.border = "3px solid white";
@@ -213,7 +217,7 @@ document.getElementById("totalSummons").textContent =
                     overlay.style.cssText = `
         position:fixed;
         inset:0;
-        background:rgba(0,0,0,0.9);
+  background:#000;
         display:flex;
         align-items:center;
         justify-content:center;
@@ -223,9 +227,26 @@ document.getElementById("totalSummons").textContent =
 
                     const largeImage = document.createElement("img");
 
-                    largeImage.src = image.src;
-                    largeImage.style.maxWidth = "95vw";
-                    largeImage.style.maxHeight = "95vh";
+largeImage.src = image.src;
+
+largeImage.style.cssText = `
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+`;
+
+if (window.matchMedia("(pointer: coarse) and (orientation: portrait)").matches) {
+    largeImage.style.width = "100dvh";
+    largeImage.style.height = "100dvw";
+    largeImage.style.maxWidth = "none";
+    largeImage.style.flexShrink = "0";
+largeImage.style.position = "absolute";
+largeImage.style.top = "50%";
+largeImage.style.left = "50%";
+largeImage.style.margin = "0";
+largeImage.style.transform = "translate(-50%, -50%) rotate(90deg)";
+}
+
 
                     overlay.appendChild(largeImage);
                     document.body.appendChild(overlay);

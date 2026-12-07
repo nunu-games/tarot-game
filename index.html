@@ -2,12 +2,6 @@
 <html lang="ja">
 
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KZCVG4NZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
     <meta charset="UTF-8">
     <title>タロット召喚</title>
     <link rel="stylesheet" href="style.css">
@@ -16,8 +10,7 @@
 <link rel="apple-touch-icon" href="images/icon-192.png">
 <meta name="theme-color" content="#12091f">
 </head>
-
-<body>
+<body class="summon-page"></body>
     <div id="rotateNotice">
         <div>
             <p>スマートフォンを横にしてください</p>
@@ -25,16 +18,16 @@
         </div>
     </div>
 
-    <h1>タロット召喚</h1>
+  <h1>タロット召喚 <span style="font-size:0.5em;">β版</span></h1>
     <p>運命のカードを引こう</p>
-<div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 5px 0;">
+<div id="playerArea" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 5px 0;">
     <p id="playerName" style="margin: 0;">召喚士：未登録</p>
     <button onclick="changePlayerName()">名前変更</button>
 </div>
-    <button onclick="summon()">召喚する</button>
-    <button onclick="location.href='collection.html'">魔導書</button>
-    <button onclick="location.href='guide.html'">召喚について</button>
-  <button aria-label="音量設定" onclick="const s = document.getElementById('soundSettings'); s.style.display = s.style.display === 'none' ? 'block' : 'none';">⚙</button>
+    <button id="summonButton" onclick="summon()">召喚する</button>
+ <button id="collectionButton" onclick="location.href='collection.html'">魔導書</button>
+<button id="guideButton" onclick="location.href='guide.html'">召喚について</button>
+<button id="settingsButton" aria-label="音量設定" onclick="const s = document.getElementById('soundSettings'); s.style.display = s.style.display === 'none' ? 'block' : 'none';">⚙</button>
 
 <div id="soundSettings" style="display: none;">
     <label>BGM</label>
@@ -54,13 +47,15 @@
         <span
             style="display:inline-block; width:100px; height:150px; background:url('images/タロット裏側.png') center/cover; color:transparent;"></span>
     </div>
-    <div id="grimoire" hidden>
-        <img id="grimoireImage" src="images/魔導書.png">
-    </div>
-    <img id="characterImage" width="800" hidden>
-    <script src="characters.js"></script>
-    <script src="tarotData.js"></script>
-    <script src="script.js"></script>
-</body>
 
+
+<div id="grimoire" hidden>
+    <img id="grimoireImage" src="images/魔導書.png">
+</div>
+<img id="characterImage" width="800" hidden>
+<script src="characters.js"></script>
+<script src="tarotData.js"></script>
+<script src="script.js"></script>
+
+</body>
 </html>

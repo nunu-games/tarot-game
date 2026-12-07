@@ -92,7 +92,7 @@ function summon() {
     const cards = document.getElementById("cards");
     const result = document.getElementById("result");
     const image = document.getElementById("characterImage");
-    const button = document.querySelector("button");
+    const button = document.getElementById("summonButton");
 
     button.disabled = true;
     result.textContent = "召喚中...";
@@ -203,6 +203,8 @@ extraSound.play().catch(console.warn);
 
     setTimeout(async () => {
         await playGrimoire(character.rarity);
+  cards.innerHTML = "";
+  cards.style.minHeight = "";
  result.textContent = "";
 
         image.src = "images/" + character.image;
@@ -284,6 +286,139 @@ function openBook() {
     alert(message);
 }
 async function playGrimoire(rarity) {
+    async function showMagicCircles(rarity) {
+    const cards = document.getElementById("cards");
+
+    const colors = [
+        "#c0c0c0",
+        "#55dd77",
+        "#4488ff",
+        "#bb66ff",
+        "#ffcc33",
+        "#ff7799",
+        "#ffffff"
+    ];
+
+    const height = cards.getBoundingClientRect().height;
+    cards.style.minHeight = height + "px";
+    cards.innerHTML = "";
+
+    const area = document.createElement("div");
+    area.className = "magic-circle-area";
+
+    if (rarity === 7) {
+        area.classList.add("secret");
+    }
+
+    cards.appendChild(area);
+
+    for (let i = 0; i < rarity; i++) {
+        const layer = document.createElement("div");
+        layer.className = "magic-circle-layer";
+
+        layer.style.setProperty("--magic-color", colors[i]);
+        layer.style.setProperty(
+            "--layer-offset",
+            ((rarity - 1) * 10 - i * 20) + "px"
+        );
+
+        layer.innerHTML = `
+            <svg viewBox="0 0 300 300"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+
+                <circle cx="150" cy="150" r="140"/>
+                <circle cx="150" cy="150" r="132"/>
+                <circle cx="150" cy="150" r="110"/>
+                <circle cx="150" cy="150" r="55"/>
+
+                <polygon points="150,40 245,205 55,205"/>
+                <polygon points="150,260 245,95 55,95"/>
+
+                <rect x="72" y="72"
+                      width="156" height="156"/>
+
+                <rect x="72" y="72"
+                      width="156" height="156"
+                      transform="rotate(45 150 150)"/>
+
+                ${Array.from({ length: 12 }, (_, n) => `
+                    <g transform="rotate(${n * 30} 150 150)">
+                        <path d="M150 20 L155 27 L150 34 L145 27 Z"/>
+                        <path d="M144 40 L156 40"/>
+                    </g>
+                `).join("")}
+
+                <circle cx="150" cy="150" r="15"/>
+                <path d="M150 125 V175 M125 150 H175"/>
+
+            </svg>
+        `;
+
+        area.appendChild(layer);
+
+        await new Promise(resolve =>
+            setTimeout(resolve, 400)
+        );
+    }
+}
+
+    async function absorbTarotCards() {
+
+    const cards = document.getElementById("cards");
+    const book = document.getElementById("grimoireImage");
+    const wrappers = Array.from(cards.children);
+
+    try {
+        for (const wrapper of wrappers) {
+            const card = wrapper.querySelector("img");
+            const cardRect = card.getBoundingClientRect();
+            const bookRect = book.getBoundingClientRect();
+
+            const x = bookRect.left + bookRect.width / 2
+                - cardRect.left - cardRect.width / 2;
+
+            const y = bookRect.top + bookRect.height / 2
+                - cardRect.top - cardRect.height / 2;
+
+            await wrapper.animate(
+                [
+                    {
+                        transform: "translate(0, 0) scale(1)",
+                        filter: "brightness(1)",
+                        opacity: 1
+                    },
+                    {
+                        transform: "translate(0, 0) scale(1.08)",
+                        filter: "brightness(2) drop-shadow(0 0 15px gold)",
+                        opacity: 1,
+                        offset: 0.25
+                    },
+                    {
+                        transform: `translate(${x}px, ${y}px) scale(0.08)`,
+                        filter: "brightness(3)",
+                        opacity: 0
+                    }
+                ],
+                {
+                    duration: 500,
+                    easing: "ease-in",
+                    fill: "forwards"
+                }
+            ).finished;
+
+            wrapper.style.visibility = "hidden";
+            wrapper.getAnimations().forEach(a => a.cancel());
+        }
+    } finally {
+        wrappers.forEach(wrapper => {
+            wrapper.getAnimations().forEach(a => a.cancel());
+        });
+    }
+}
+
+
     const grimoire = document.getElementById("grimoire");
     const book = document.getElementById("grimoireImage");
     const result = document.getElementById("result");
@@ -330,9 +465,18 @@ async function playGrimoire(rarity) {
             { duration: 600, easing: "ease-out" }
         ).finished;
 
-        await wait(400);
+    result.textContent = "タロットの力を吸収中...";
 
-        book.src = frames[1];
+await absorbTarotCards();
+
+result.textContent = "召喚魔法陣を展開中...";
+
+await showMagicCircles(rarity);
+await wait(400);
+
+result.textContent = "魔導書を解放中...";
+
+book.src = frames[1];
         await wait(400);
 
         book.src = frames[2];
@@ -442,11 +586,20 @@ characterImage.addEventListener("click", () => {
 
     largeImage.src = characterImage.src;
 
-    largeImage.style.cssText = `
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    `;
+largeImage.style.cssText = `
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+`;
+
+if (window.matchMedia("(pointer: coarse) and (orientation: portrait)").matches) {
+    largeImage.style.width = "100dvh";
+    largeImage.style.height = "100dvw";
+    largeImage.style.maxWidth = "none";
+    largeImage.style.flexShrink = "0";
+    largeImage.style.transform = "rotate(90deg)";
+}
+
 
     overlay.appendChild(largeImage);
     document.body.appendChild(overlay);

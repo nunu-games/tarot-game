@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12091f">
+    <title>タロット召喚 β版</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            padding: 24px;
+            background: radial-gradient(
+                ellipse at top, #302044, #12091f 65%
+            );
+            color: #e4c47e;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        main {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .icon {
+            width: 140px;
+            border-radius: 28px;
+            margin: 25px auto;
+            box-shadow: 0 0 25px #b9975555;
+        }
+
+        .description {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        button, .play-button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 15px 0;
+            border: 1px solid #b99755;
+            border-radius: 8px;
+            background: linear-gradient(#503762, #251633);
+            color: #e4c47e;
+            font-size: 17px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .instructions {
+            background: #ffffff08;
+            border: 1px solid #b9975555;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .note {
+            color: #aa9bb8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-height: 750px) {
+    body {
+        padding: 12px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-top: 10px;
+    }
+
+    .icon {
+        width: 100px;
+        margin: 12px auto;
+    }
+
+    .description {
+        line-height: 1.5;
+    }
+
+    .instructions {
+        padding: 12px;
+        line-height: 1.6;
+    }
+
+    button, .play-button {
+        padding: 12px;
+        margin: 10px 0;
+    }
+}
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <h1>タロット召喚</h1>
+    <div>β版</div>
+
+    <img class="icon" src="images/icon-192.png" alt="タロット召喚">
+
+    <p class="description">
+        運命のカードを引き、<br>
+        異世界のキャラクターを召喚しよう<br>
+        あなただけの魔導書を完成させよう
+    </p>
+
+    <p>無料・広告なし</p>
+
+    <button id="installButton" hidden>
+        ホーム画面に追加
+    </button>
+
+    <div class="instructions" id="instructions"></div>
+
+    <a class="play-button" href="index.html">
+        ブラウザで遊ぶ
+    </a>
+
+    <p class="note">
+        インターネット接続が必要です<br>
+        セーブデータは端末内に保存されます
+    </p>
+
+    <p class="note">制作：ぬぬげーむず</p>
+</main>
+
+<script>
+const instructions = document.getElementById("instructions");
+const installButton = document.getElementById("installButton");
+
+const isIOS =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" &&
+     navigator.maxTouchPoints > 1);
+
+const isAndroid = /Android/i.test(navigator.userAgent);
+
+if (isIOS) {
+    instructions.innerHTML = `
+        <strong>iPhone・iPadで遊ぶ方へ</strong><br>
+        ① Safariでこのページを開く<br>
+        ② 共有ボタンを押す<br>
+        ③ ホーム画面に追加を選ぶ<br>
+        ④ 追加したアイコンから起動
+    `;
+} else if (isAndroid) {
+    instructions.innerHTML = `
+        <strong>Androidで遊ぶ方へ</strong><br>
+        ① Chromeでこのページを開く<br>
+        ② 右上のメニューを押す<br>
+        ③ ホーム画面に追加、または<br>
+        アプリをインストールを選ぶ
+    `;
+} else {
+    instructions.innerHTML = `
+        <strong>タロット召喚へようこそ</strong><br>
+        PCでもスマートフォンでも<br>
+        無料でお楽しみいただけます
+    `;
+}
+
+let installPrompt = null;
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+
+    await installPrompt.prompt();
+    installPrompt = null;
+    installButton.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+    installButton.hidden = true;
+});
+</script>
+
+</body>
+</html>
