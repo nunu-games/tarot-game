@@ -659,13 +659,7 @@ largeImage.style.cssText = `
     object-fit: contain;
 `;
 
-if (window.matchMedia("(pointer: coarse) and (orientation: portrait)").matches) {
-    largeImage.style.width = "100dvh";
-    largeImage.style.height = "100dvw";
-    largeImage.style.maxWidth = "none";
-    largeImage.style.flexShrink = "0";
-    largeImage.style.transform = "rotate(90deg)";
-}
+largeImage.classList.add("fullscreen-character");
 
 
     overlay.appendChild(largeImage);

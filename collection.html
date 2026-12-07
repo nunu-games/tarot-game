@@ -233,17 +233,7 @@ largeImage.style.cssText = `
     object-fit: contain;
 `;
 
-if (window.matchMedia("(pointer: coarse) and (orientation: portrait)").matches) {
-    largeImage.style.width = "100dvh";
-    largeImage.style.height = "100dvw";
-    largeImage.style.maxWidth = "none";
-    largeImage.style.flexShrink = "0";
-largeImage.style.position = "absolute";
-largeImage.style.top = "50%";
-largeImage.style.left = "50%";
-largeImage.style.margin = "0";
-largeImage.style.transform = "translate(-50%, -50%) rotate(90deg)";
-}
+largeImage.classList.add("fullscreen-character");
 
 
                     overlay.appendChild(largeImage);
@@ -252,7 +242,7 @@ largeImage.style.transform = "translate(-50%, -50%) rotate(90deg)";
                   let bookVoice = null;
 
 if (character.rarity === 7) {
-    bookVoice = new Audio("sounds/nunu_book.mp3");
+ bookVoice = new Audio("sounds/nunu_summon.mp3");
     bookVoice.volume = Number(localStorage.getItem("seVolume") ?? 50) / 100;
     bookVoice.play().catch(console.warn);
 }

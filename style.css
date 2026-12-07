@@ -512,3 +512,25 @@ progress {
     height: auto;
     box-sizing: border-box;
 }
+/* キャラクター拡大表示 */
+.fullscreen-character {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100dvw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+}
+
+/* スマホが縦向きの場合 */
+@media (pointer: coarse) and (orientation: portrait) {
+    .fullscreen-character {
+        width: 100dvh !important;
+        height: 100dvw !important;
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
+}
