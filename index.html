@@ -9,6 +9,23 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="images/icon-192.png">
 <meta name="theme-color" content="#12091f">
+<script>
+const isMobile =
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" &&
+     navigator.maxTouchPoints > 1);
+
+const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+const playDirect =
+    new URLSearchParams(location.search).get("play") === "1";
+
+if (isMobile && !isStandalone && !playDirect) {
+    location.replace("./mobile.html");
+}
+</script>
 </head>
 <body class="summon-page"></body>
     <div id="rotateNotice">
