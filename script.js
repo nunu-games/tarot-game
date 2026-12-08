@@ -174,6 +174,7 @@ function summon() {
     button.disabled = true;
     result.textContent = "召喚中...";
     image.hidden = true;
+    document.getElementById("imageHint").hidden = true;
     cards.innerHTML = "";
 
     const tarot = character.tarot || [];
@@ -282,6 +283,7 @@ label.textContent =
 
         image.src = "images/" + character.image;
         image.hidden = false;
+        document.getElementById("imageHint").hidden = false;
 if (character.rarity === 7) {
     playSound("nunu_summon");
 }
@@ -333,11 +335,37 @@ if (!collection[character.name]) {
     newLabel.style.color = "gold";
     newLabel.style.textShadow = "0 0 10px gold";
     result.appendChild(newLabel);
+} else {
+    result.textContent = "累計獲得数：" + (collection[character.name] + 1) + "体";
 }
         collection[character.name] = (collection[character.name] || 0) + 1;
 
   localStorage.setItem("collection", JSON.stringify(collection));
 updateSummonProgress();
+const sameRarity = characters.filter(
+    c => c.rarity === character.rarity
+);
+
+if (
+    character.rarity !== 7 &&
+    collection[character.name] === 1 &&
+    sameRarity.every(c => collection[c.name] > 0)
+) {
+    result.textContent =
+        "★" + character.rarity + " コンプリート！";
+
+    result.style.color = "gold";
+    result.style.textShadow = "0 0 15px gold";
+
+    result.animate(
+        [
+            { transform: "scale(0.8)", opacity: 0 },
+            { transform: "scale(1.15)", opacity: 1 },
+            { transform: "scale(1)", opacity: 1 }
+        ],
+        { duration: 1000, easing: "ease-out" }
+    );
+}
 button.disabled = false;
     }, (Math.max(3, tarot.length) + 1) * 1000);
 }
@@ -684,3 +712,14 @@ function updateSummonProgress() {
 }
 
 updateSummonProgress();
+const tutorialOverlay = document.getElementById("tutorialOverlay");
+const tutorialClose = document.getElementById("tutorialClose");
+
+if (!localStorage.getItem("tutorialCompleted")) {
+    tutorialOverlay.hidden = false;
+}
+
+tutorialClose.addEventListener("click", () => {
+    localStorage.setItem("tutorialCompleted", "true");
+    tutorialOverlay.hidden = true;
+});

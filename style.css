@@ -596,3 +596,124 @@ progress {
         grid-row: 11;
     }
 }
+#imageHint {
+    color: #d4af37;
+    font-size: 13px;
+    text-align: center;
+    margin: 8px auto;
+}
+
+#imageHint[hidden] {
+    display: none !important;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+    .summon-page #imageHint {
+        grid-column: 1 / -1;
+        grid-row: 9;
+        align-self: end;
+        font-size: 11px;
+        margin: 0;
+    }
+}
+#tutorialOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+#tutorialOverlay[hidden] {
+    display: none !important;
+}
+
+#tutorialBox {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 20px;
+    background: linear-gradient(145deg, #30203f, #12091f);
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+    text-align: center;
+    color: #e8d9b5;
+}
+
+#tutorialBox h2 {
+    color: #d4af37;
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+#tutorialBox p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0;
+    text-align: center;
+}
+
+#tutorialBox .tutorialNote {
+    font-size: 12px;
+    color: #bba98b;
+    border-top: 1px solid #665236;
+    padding-top: 12px;
+}
+
+#tutorialClose {
+    width: 100%;
+    min-height: 44px;
+    margin: 10px 0 0;
+    font-size: 16px;
+}
+.discord-section {
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #30203f, #12091f);
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.discord-section h2 {
+    color: #d4af37;
+    font-size: 20px;
+    margin: 0 0 15px;
+}
+
+.discord-section p {
+    color: #e8d9b5;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.discord-link {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    margin-top: 10px;
+    background: linear-gradient(#49335e, #21152e);
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    color: #d4af37;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.discord-link:hover {
+    background: #594075;
+    box-shadow: 0 0 12px #d4af3766;
+}

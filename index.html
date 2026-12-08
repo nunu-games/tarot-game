@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>タロット召喚</title>
-  <link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="images/icon-192.png">
@@ -45,6 +45,40 @@ if (isMobile && !isStandalone && !playDirect) {
     <div id="summonCollectionRate"></div>
     <progress id="summonProgressBar" value="0" max="100"></progress>
 </div>
+<div id="tutorialOverlay" hidden>
+    <div id="tutorialBox">
+        <h2>タロット召喚へようこそ！</h2>
+
+        <p>
+            タロットカードの組み合わせから生まれた、<br>
+            個性豊かな仲間を召喚しよう！
+        </p>
+
+        <p>
+            大アルカナが出るとカードが追加され、<br>
+            最大5枚のカードが展開されます
+        </p>
+
+        <p>
+            召喚した仲間は魔導書図鑑に登録されます
+        </p>
+
+        <p>
+            すべての仲間を集めて<br>
+            図鑑を完成させよう！
+        </p>
+
+        <p class="tutorialNote">
+            詳しいルールや召喚の仕組みは、<br>
+            メニューの「遊び方」から確認できます
+        </p>
+
+        <button id="tutorialClose">
+            召喚を始める
+        </button>
+    </div>
+</div>
+
 <div id="playerArea" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 5px 0;">
     <p id="playerName" style="margin: 0;">召喚士：未登録</p>
     <button onclick="changePlayerName()">名前変更</button>
@@ -78,9 +112,10 @@ if (isMobile && !isStandalone && !playDirect) {
     <img id="grimoireImage" src="images/魔導書.png">
 </div>
 <img id="characterImage" width="800" hidden>
+    <div id="imageHint" hidden>画像をタップ・クリックすると詳細を表示</div>
 <script src="characters.js"></script>
 <script src="tarotData.js"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 
 </body>
 </html>
